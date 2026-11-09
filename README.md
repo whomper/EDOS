@@ -6,13 +6,16 @@ A menu-driven Disk Utility Package for Atari 8-bit computers, written in 6502 as
 running on top of MyDOS, SpartaDOS or DOS 2.5.
 **Highlights**
 
-- **Every disk job on one screen,** one key each: directory, copy, duplicate, erase, rename,
-  protect, format, binary load and save, compare.
+- **Every disk job on one screen:** directory, copy, duplicate, erase, rename, protect, format.
+- **One key each:** the key in inverse on the menu; ESC or BREAK cancels anything.
 - **The same on MyDOS, SpartaDOS and DOS 2.5:** EDOS works through CIO and SIO.
-- **Big, fast copies:** Copy Files and Duplicate Disk go through an XL or XE's extended memory, and
-  use a drive's own fast SIO code.
-- **Sectors and memory too:** view any file, sector or address 128 bytes at a time.
-- **Small and open:** `EDOS.COM` is about 7.3K; the MAC/65 sources are on the disk.
+- **Big copies in one pass** through an XL or XE's extended memory, up to 256K.
+- **Fast disk copies:** Duplicate Disk uses a drive's own fast SIO code, whatever the DOS.
+- **Colour shows what's happening:** green while reading, red before anything is written.
+- **Sectors and memory too:** any file, sector or address, 128 bytes at a time.
+- **Binary load and save,** Byte Compare, Go To Address and To Cartridge.
+- **Small:** `EDOS.COM` is about 7.3K.
+- **Assembles on the Atari:** the MAC/65 sources are on the disk.
 
 ![The EDOS 3.8 main menu: drives 1 and 2, HIGH speed and 512K of extended memory on the status line, and the twenty commands](EDOS.png)
 
@@ -52,27 +55,16 @@ Atari, versions and releases: [docs/BUILDING.md](docs/BUILDING.md).
 ## Source
 
 ```
-EDOS.M65       the main file: options, origin and the includes
-EDOSMAIN.M65   start-up, the menu and Load Binary
-EDOSCMD.M65    View, Analyze, Compare, Memory, New, Quit, Dir, Cartridge, Copy Files
-EDOSDISK.M65   Duplicate, Erase, Initialize, Protect, Rename, Write EDOS, Save, Go To
-EDOSSCRN.M65   the directory, the status lines, the title bar, the About lines
-EDOSVARS.M65   variables, the menu and the messages
-UTILS.M65      general routines; KEYS.M65 keys and typed lines; MACROS.M65 macros
-SYSTEM.M65     constants and zero page
-tools/         disks, screenshot and the tests;  xl/  the family's shared code
+*.M65          EDOS's MAC/65 sources: EDOS.M65 is the main file, the rest its includes
+tools/         the disks, the screenshot and the tests
+xl/            the AERA family's shared code and tools
 ```
 
-Every routine and macro: [docs/SOURCE.md](docs/SOURCE.md).
+Every file, routine and macro: [docs/SOURCE.md](docs/SOURCE.md).
 
 ## Tests
 
-- `make test`: the real `EDOS.COM` on an emulated 6502, every command, and the disk images.
-- `tools/difftest.py OLD NEW`: 34 command runs on two builds, any change shown.
-- `xl/tools/atari800/a8check.py`: the disk boots in atari800 and MAC/65 builds the same program.
-- `TESTPLAN.TXT` on `EDOSTEST.ATR`: the checks on a real Atari.
-
-More: [docs/TESTS.md](docs/TESTS.md).
+`make test` runs the real `EDOS.COM` on an emulated 6502; the rest: [docs/TESTS.md](docs/TESTS.md).
 
 ## The story behind it
 
@@ -94,4 +86,4 @@ own authors' terms.
 
 ---
 
-Part of **AERA** for Atari: [ECal](https://github.com/whomper/ECal) · [EContact](https://github.com/whomper/EContact) · [EMail](https://github.com/whomper/EMail) · [EFTP](https://github.com/whomper/EFTP) · [EHypView](https://github.com/whomper/EHypView) · [ClaudeST](https://github.com/whomper/ClaudeST) · [EWeb](https://github.com/whomper/EWeb) · [EUpdate](https://github.com/whomper/EUpdate) · 8-bit: [EDOS](https://github.com/whomper/EDOS) · [EFTP_XL](https://github.com/whomper/EFTP_XL) · Pi: [AERA-Gateway](https://github.com/whomper/AERA-Gateway)
+Part of **AERA** for Atari: [ECal](https://github.com/whomper/ECal) · [EContact](https://github.com/whomper/EContact) · [EMail](https://github.com/whomper/EMail) · [EFTP](https://github.com/whomper/EFTP) · [EHypView](https://github.com/whomper/EHypView) · [ClaudeST](https://github.com/whomper/ClaudeST) · [EWeb](https://github.com/whomper/EWeb) · [EUpdate](https://github.com/whomper/EUpdate) · [EPDF](https://github.com/whomper/EPDF) · 8-bit: [EDOS](https://github.com/whomper/EDOS) · [EFTP_XL](https://github.com/whomper/EFTP_XL) · Gateway: [AERA-Gateway](https://github.com/whomper/AERA-Gateway)
