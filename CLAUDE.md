@@ -57,17 +57,15 @@
   banks, 16K a GET and PUT, and needs extended memory; it doesn't use main
   memory. Duplicate reads the whole disk by SIO, then writes it.
 
-## Maintenance mode (Erez, 1 Nov 2026)
+## Maintenance mode (Erez, 1 Nov 2026; changed 17 Nov 2026)
 
 EDOS is in maintenance mode while EWeb, EPDF and EPlay go to 1.0 (AERA-Atari, ATARI-XL-GUIDELINES.md, section 10). Until Erez ends it:
-- No new features, speed rounds, clean-ups, or catching up with new or changed guidelines.
-- No sync of the shared code (`xl/`). Shared code moving is no reason to rebuild or release.
-- A release only for:
-  - a security or data-loss fault;
-  - a crash or breakage Erez reports;
-  - something outside that stops it working.
-
-  Such a release takes only that fix (one change from AERA-Atari, not a sync), and its notes say why.
-- Work on `main` that isn't released stays unreleased.
+- No new features and no speed rounds of its own.
+- Every family rule still holds (Erez, 17 Nov 2026: "all applications must adhere to family rules
+  and be notified"). The hub notifies EDOS of each new or changed XL rule and each `xl/` fix; EDOS
+  takes them (a sync of `xl/`, the rule's change), and whether that needs a release is reviewed
+  with Erez through the hub.
+- A fault fix always gets a release, at once: a security or data-loss fault, a crash or breakage
+  Erez reports, something outside that stops it working. Its notes say why.
 - Nothing runs in the background; the session waits for Erez or the hub.
-- Only Erez's explicit word ends this mode, for instance that every program is to take the latest shared code and release. The hub passes it on quoting him.
+- Only Erez's explicit word ends this mode. The hub passes it on quoting him.
