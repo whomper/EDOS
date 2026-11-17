@@ -45,6 +45,20 @@
     atari800 checks: `a8check.py start` and `a8check.py mac65`);
   - the hub's family checks pass.
 
+  **No regressions** (Erez, 17 Nov 2026, AERA-Atari a22574e: "we need to
+  be extra careful with regression issues as there are users of our
+  software. This means testing across all configurations" and "make sure
+  we don't loose performance"). A code candidate goes through:
+  - `make test`;
+  - atari800 on every machine and DOS EDOS supports, with `a8check.py
+    start` and `a8check.py mac65` (the MAC/65 cartridge image kept where
+    the session can reach it, never in git);
+  - the timings the README's Tests give, against the last release, with
+    nothing slower.
+
+  Send the hub the candidate and the results before releasing. A fault a
+  user reports becomes a test in the release that fixes it.
+
   Then give Erez the link in one line, with anything he has to do, and
   send the hub the link. Roll back a bad release the same way. Decisions
   that are his ("Who decides what", above) still go to him first.
