@@ -53,6 +53,13 @@
     shows it; it rides the next release unless it is one of those.
   - Docs and test changes need no release. The hub's shared fixes ride the
     next release unless the hub names one as the exception.
+  - **Nothing known waits behind a release** (decided 26 Nov 2026; AERA-Atari
+    bf0b8d5, c8429a7). Before a release, fold in every known fault and
+    pending item that can be done within a few days. The candidate message
+    to the hub lists what was left out and why; the hub checks it before its
+    go. A reported fault that is waiting goes into the release being
+    prepared, not the one after. In maintenance this decides what a release
+    carries, not whether there is one.
 
   **The gate, against regressions** (decided 17 Nov 2026, AERA-Atari
   a22574e). Users depend on EDOS, so a code candidate is tested in every
