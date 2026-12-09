@@ -2,20 +2,26 @@
 
 <img src="docs/icon.png" width="96" align="right" alt="EDOS icon: a screen with EDOS's menu and a 5.25-inch disk">
 
-A menu-driven Disk Utility Package for Atari 8-bit computers, written in 6502 assembly with MAC/65,
-running on top of MyDOS, SpartaDOS or DOS 2.5.
+EDOS puts every disk job on your Atari 8-bit on one screen, a key each, whatever DOS you boot. Copy a
+whole disk in one pass, look inside any sector, and never wonder whether a key is about to erase
+something.
+
 **Highlights**
 
-- **Every disk job on one screen:** directory, copy, duplicate, erase, rename, protect, format.
-- **One key each:** the key in inverse on the menu; ESC or BREAK cancels anything.
-- **The same on MyDOS, SpartaDOS and DOS 2.5:** EDOS works through CIO and SIO.
-- **Big copies in one pass** through an XL or XE's extended memory, up to 256K.
-- **Fast disk copies:** Duplicate Disk uses a drive's own fast SIO code, whatever the DOS.
-- **Colour shows what's happening:** green while reading, red before anything is written.
-- **Sectors and memory too:** any file, sector or address, 128 bytes at a time.
-- **Binary load and save,** Byte Compare, Go To Address and To Cartridge.
-- **Small:** `EDOS.COM` is about 7.3K.
-- **Assembles on the Atari:** the MAC/65 sources are on the disk.
+- **One menu for every disk job, on any DOS.** The same twenty commands on MyDOS, SpartaDOS or DOS
+  2.5; on DOS 2.5 and MyDOS it can take the place of `DUP.SYS`.
+- **Copy a whole disk in one pass.** With a 130XE's extra memory, Duplicate Disk reads the whole disk,
+  then writes it: no swapping disks back and forth.
+- **At your drive's top speed.** On a drive with a high-speed mode, such as a Happy or a US Doubler,
+  copies run at that speed, whatever DOS you use.
+- **Big files in one go.** Copy Files moves files of up to 256K through extended memory.
+- **Hard to make mistakes with.** The border turns red before anything is written or erased, and ESC
+  or BREAK at any question means no.
+- **See inside anything.** Any file, disk sector or memory address, 128 bytes at a time in hex.
+- **Load, save and jump.** Load and run a program (even one that loads over EDOS itself), save a
+  memory range, compare two files, go to an address or the cartridge.
+- **Tiny, and yours to change.** About 7K, with its MAC/65 sources on the disk; it assembles on the
+  Atari.
 
 ![The EDOS 3.8 main menu: drives 1 and 2, HIGH speed and 512K of extended memory on the status line, and the twenty commands](EDOS.png)
 
@@ -49,8 +55,7 @@ make                                 # build/EDOS.COM and the disk images
 make test                            # every test
 ```
 
-On the Atari: `LOAD #D:EDOS.M65`, then `ASM ,,#D:EDOS.COM`. What `make` writes, MAC/65 on the
-Atari, versions and releases: [docs/BUILDING.md](docs/BUILDING.md).
+On the Atari: `LOAD #D:EDOS.M65`, then `ASM ,,#D:EDOS.COM`. More: [docs/BUILDING.md](docs/BUILDING.md).
 
 ## Source
 
@@ -86,4 +91,4 @@ own authors' terms.
 
 ---
 
-Part of **AERA** for Atari: [ECal](https://github.com/whomper/ECal) · [EContact](https://github.com/whomper/EContact) · [EMail](https://github.com/whomper/EMail) · [EFTP](https://github.com/whomper/EFTP) · [EHypView](https://github.com/whomper/EHypView) · [ClaudeST](https://github.com/whomper/ClaudeST) · [EWeb](https://github.com/whomper/EWeb) · [EUpdate](https://github.com/whomper/EUpdate) · [EPDF](https://github.com/whomper/EPDF) · 8-bit: [EDOS](https://github.com/whomper/EDOS) · [EFTP_XL](https://github.com/whomper/EFTP_XL) · Gateway: [AERA-Gateway](https://github.com/whomper/AERA-Gateway)
+Part of **AERA** for Atari: [ECal](https://github.com/whomper/ECal) · [EContact](https://github.com/whomper/EContact) · [EMail](https://github.com/whomper/EMail) · [EFTP](https://github.com/whomper/EFTP) · [EHypView](https://github.com/whomper/EHypView) · [ClaudeST](https://github.com/whomper/ClaudeST) · [EWeb](https://github.com/whomper/EWeb) · [EUpdate](https://github.com/whomper/EUpdate) · [EPDF](https://github.com/whomper/EPDF) · [EBackup](https://github.com/whomper/EBackup) · [EPlay](https://github.com/whomper/EPlay) · [EVideo](https://github.com/whomper/EVideo) · 8-bit: [EDOS](https://github.com/whomper/EDOS) · [EFTP_XL](https://github.com/whomper/EFTP_XL) · Gateway: [AERA-Gateway](https://github.com/whomper/AERA-Gateway)
