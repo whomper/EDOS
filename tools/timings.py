@@ -30,6 +30,11 @@ JOBS = {
         dict(entry='COMCMP', lines=['A.DAT', 'B.DAT'], files={1: {'A.DAT': BIG, 'B.DAT': BIG}}),
     'View File, two screens': difftest.SCENARIOS['view'],
 }
+for _d, _files in difftest.FULL.items():
+    JOBS[f'Copy Files, a full {_d}-density disk'] = dict(
+        entry='COMCPY', lines=['D1:*.*'], keys='2', files={1: _files})
+    JOBS[f'Files on Disk, a full {_d}-density disk'] = dict(
+        entry='COMDIR', lines=[''], files={1: _files})
 
 
 def measure(build, sc):
@@ -61,7 +66,7 @@ def main(argv):
     results = [table(b) for b in builds]
     worse = False
     for name in JOBS:
-        row = f"{name:40}"
+        row = f"{name:44}"
         for i, r in enumerate(results):
             cyc, calls = r[name]
             row += f" {cyc:>11,} cycles {calls:>5} calls"

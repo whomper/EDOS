@@ -38,9 +38,9 @@ boot `EDOSTEST.ATR` and follow `TESTPLAN.TXT` (`TYPE TESTPLAN.TXT`).
 |---|---|---|
 | emulated 6502, Duplicate Disk | full disks in all three densities: 720 sectors of 128 bytes, 1,040 of 128, 720 of 256 | a pattern in every sector, checked on the copy sector by sector |
 | emulated 6502, Copy Files, Compare, Files on Disk | EDOS's simulated DOS on D1: and D2: | a handful of files per test, up to 20,000 bytes (`BIG.DAT`) and 16K exactly (`K16.DAT`) |
+| emulated 6502, Copy Files and Files on Disk | a full disk in each density (`difftest.FULL`): 63 of DOS 2's 64 directory entries, about 95% of the data space | mixed sizes, three large files (30%, 15% and 8% of the disk) and 60 small ones: 84K single, 120K enhanced, 170K double, the largest 25K, 36K and 51K |
 | atari800 and the real Atari | `EDOS.ATR`, `EDOSTEST.ATR`: SpartaDOS 3.2, 720 sectors of 256 bytes (180K) | EDOS, its font, the sources and utilities; the test disk adds the test files and `TESTPLAN.TXT` |
 
-Not yet covered: a real-sized disk with many files in each density for Copy Files and Files on Disk.
 
 ## Timings
 
@@ -59,3 +59,9 @@ more of either. The baseline, 3.8:
 | Duplicate Disk, double density | 965,590 | 4,341 |
 | Byte Compare, 20,000 bytes, the same | 417,860 | 42 |
 | View File, two screens | 98,160 | 75 |
+| Copy Files, a full single-density disk | 235,699 | 593 |
+| Files on Disk, a full single-density disk | 63,503 | 105 |
+| Copy Files, a full enhanced-density disk | 237,127 | 597 |
+| Files on Disk, a full enhanced-density disk | 63,503 | 105 |
+| Copy Files, a full double-density disk | 237,841 | 599 |
+| Files on Disk, a full double-density disk | 63,503 | 105 |

@@ -16,7 +16,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'xl', 'tools'))
 from sim import Sim, PORTB  # noqa: E402
-from difftest import World, Done, symbolizer, binfile, BRK  # noqa: E402
+from difftest import World, Done, symbolizer, binfile, BRK, FULL  # noqa: E402
 
 EOL = 0x9B
 RTS = 0x60
@@ -559,6 +559,27 @@ class TestViewers(unittest.TestCase):
         m.run('COMANA')
         self.assertEqual(m.sim.peek(m['NUMBKS']), 16)
         self.assertIn('Sector: 1000', m.screen)
+
+
+class TestFullDisks(unittest.TestCase):
+    """Disks as a user's would be: 63 files of mixed sizes, about 95% full,
+    in each density (difftest.FULL)."""
+
+    def test_copy_a_full_disk(self):
+        for density, disk in FULL.items():
+            m = Machine({1: dict(disk)},
+                        lines=['D1:*.*'], keys='2')
+            m.run('COMCPY', max_steps=200_000_000)
+            got = {n: m.file(2, n) for n in disk}
+            self.assertEqual([n for n in disk if got[n] != disk[n]], [], density)
+
+    def test_files_on_disk_lists_a_full_disk(self):
+        for density, disk in FULL.items():
+            m = Machine({1: dict(disk)}, lines=[''])
+            m.run('COMDIR', max_steps=60_000_000)
+            self.assertIn(f'Number of files: {len(disk)}', m.screen, density)
+            for n in disk:
+                self.assertIn(n.split('.')[0], m.screen, (density, n))
 
 
 class TestDisk(unittest.TestCase):

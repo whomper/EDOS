@@ -332,6 +332,26 @@ PROG2 = b'\xff\xff' + bytes([0x00, 0x53, 0x03, 0x53]) + b'ABCD' + b'\xff\xff' + 
 BIG = bytes((i * 7) & 0xFF for i in range(20000))
 BASE = {1: {'A.COM': PROG, 'A2.COM': PROG, 'B.TXT': b'hello world\x9b' * 40,
             'P2.COM': PROG2, 'BIG.DAT': BIG}}
+# Full disks, as a user's would be: near-full directories (63 of DOS 2's
+# 64 entries) and mixed sizes filling about 95% of each density's data
+# space (707 sectors of 125 bytes, 1,010 of 125, 707 of 253)
+CAPACITY = {'single': 707 * 125, 'enhanced': 1010 * 125, 'double': 707 * 253}
+
+
+def full_disk(density):
+    room = CAPACITY[density] * 95 // 100
+    big = [room * 30 // 100, room * 15 // 100, room * 8 // 100]
+    rest = room - sum(big)
+    small = [rest // 60 + ((k * 37) % 41) - 20 for k in range(60)]
+    small[-1] += rest - sum(small)
+    files = {}
+    for k, size in enumerate(big + small):
+        name = f"F{k:02d}.{('DAT', 'COM', 'TXT')[k % 3]}"
+        files[name] = bytes((k * 31 + i * 7 + (i >> 8)) & 0xFF for i in range(size))
+    return files
+
+
+FULL = {d: full_disk(d) for d in CAPACITY}
 PATTERN = [(0x5000, bytes((i * 5 + 3) & 0xFF for i in range(512)))]
 
 MENU_KEY = {'COMDIR': 'F', 'COMCAR': 'T', 'COMCPY': 'C', 'COMDUP': 'D', 'COMERA': 'E',
