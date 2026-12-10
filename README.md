@@ -69,7 +69,8 @@ Every file, routine and macro: [docs/SOURCE.md](docs/SOURCE.md).
 
 ## Tests
 
-`make test` runs the real `EDOS.COM` on an emulated 6502; the rest: [docs/TESTS.md](docs/TESTS.md).
+`make test` runs the real `EDOS.COM` on an emulated 6502; releases are also checked in atari800 and on a
+real 1200XL with two 1050 drives: [docs/TESTS.md](docs/TESTS.md).
 
 ## The story behind it
 

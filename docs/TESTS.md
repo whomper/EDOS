@@ -2,6 +2,11 @@
 
 Back to the [README](../README.md).
 
+EDOS is tested at three levels: on the emulated 6502 (every command, on every push), in atari800
+with the real MAC/65 before each release, and on a real Atari: a 1200XL with two 1050 drives, where
+EDOS is used every day and `TESTPLAN.TXT` is followed. Each release's notes say which real-Atari
+checks are still to be run.
+
 The tests run the real `EDOS.COM` on the family's emulated Atari (`xl/tools/a8sim`, on
 [py65](https://github.com/mnaberez/py65)) with 256K of banked memory, and EDOS's own simulated DOS
 (files on D1: and D2:), simulated disk drive and scripted keys and lines (`tools/difftest.py`):
@@ -26,6 +31,16 @@ runs the disk in atari800 (with its own OS ROM, so no Atari ROMs are needed): `a
 boots `EDOS.ATR` and starts EDOS, and `a8check.py mac65` has the real MAC/65 1.01 assemble the disk's
 sources (the cartridge image is kept out of git) to the same bytes as `EDOS.COM`. On a real Atari,
 boot `EDOSTEST.ATR` and follow `TESTPLAN.TXT` (`TYPE TESTPLAN.TXT`).
+
+## The disks the tests use
+
+| Where | Disk | What is on it |
+|---|---|---|
+| emulated 6502, Duplicate Disk | full disks in all three densities: 720 sectors of 128 bytes, 1,040 of 128, 720 of 256 | a pattern in every sector, checked on the copy sector by sector |
+| emulated 6502, Copy Files, Compare, Files on Disk | EDOS's simulated DOS on D1: and D2: | a handful of files per test, up to 20,000 bytes (`BIG.DAT`) and 16K exactly (`K16.DAT`) |
+| atari800 and the real Atari | `EDOS.ATR`, `EDOSTEST.ATR`: SpartaDOS 3.2, 720 sectors of 256 bytes (180K) | EDOS, its font, the sources and utilities; the test disk adds the test files and `TESTPLAN.TXT` |
+
+Not yet covered: a real-sized disk with many files in each density for Copy Files and Files on Disk.
 
 ## Timings
 
