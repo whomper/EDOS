@@ -33,7 +33,7 @@
     report (what it set out to do, what was done with the release links,
     what is left, the next phase as a proposal), and the next phase starts
     when he says so;
-  - priorities and conflicts between programs or sessions (through the hub,
+  - priorities and conflicts between programs or sessions (through the AERA Orchestrator,
     with its options and recommendation).
 
   How it is made is the team's, without asking: code, structure, shared
@@ -45,18 +45,21 @@
   go out without asking, and fewer of them, each carrying more:
   - Changes gather on `main` and go out together when a body of work is
     complete: the fixes known at the time and the phase's features, as one
-    candidate through the gate below and the hub's family check.
+    candidate through the gate below and the AERA Orchestrator's family check.
   - The one exception: a fault that loses or damages data, a security
     fault, or a crash or breakage that stops users working goes out on its
     own at once, with only that fix, and its notes say why.
   - A fault a user reports is fixed with a test made from scratch that
     shows it; it rides the next release unless it is one of those.
-  - Docs and test changes need no release. The hub's shared fixes ride the
-    next release unless the hub names one as the exception.
+  - A feature ships whole (decided 6 Dec 2026): a body of work is never
+    split across releases to get part of it out sooner; it goes out
+    complete, with the fixes made meanwhile, in one release.
+  - Docs and test changes need no release. The AERA Orchestrator's shared fixes ride the
+    next release unless the AERA Orchestrator names one as the exception.
   - **Nothing known waits behind a release** (decided 26 Nov 2026; AERA-Atari
     bf0b8d5, c8429a7). Before a release, fold in every known fault and
     pending item that can be done within a few days. The candidate message
-    to the hub lists what was left out and why; the hub checks it before its
+    to the AERA Orchestrator lists what was left out and why; the AERA Orchestrator checks it before its
     go. A reported fault that is waiting goes into the release being
     prepared, not the one after. In maintenance this decides what a release
     carries, not whether there is one.
@@ -68,12 +71,12 @@
   - atari800 on every machine and DOS EDOS supports, with `a8check.py
     start` and `a8check.py mac65` (the MAC/65 cartridge image kept where
     the session can reach it, never in git);
-  - the timings the README's Tests give, against the last release, with
-    nothing slower.
+  - `tools/timings.py` against the last release's build, with nothing
+    slower (the jobs and the 3.8 baseline: `docs/TESTS.md`).
 
-  Send the hub the candidate and the results before releasing. Then give
+  Send the AERA Orchestrator the candidate and the results before releasing. Then give
   the owner the link in one line, with anything he has to do, and send the
-  hub the link. Decisions that are his ("Who decides what", above) still
+  AERA Orchestrator the link. Decisions that are his ("Who decides what", above) still
   go to him first.
 - **Text-only changes** (decided 18 Oct 2026): a change to the docs alone
   (README, `docs/`, CLAUDE.md) is pushed to `main` once it reads right,
@@ -88,11 +91,11 @@
 
 EDOS is in maintenance mode while EWeb, EPDF and EPlay go to 1.0 (AERA-Atari, ATARI-XL-GUIDELINES.md, section 10). Until the owner ends it:
 - No new features and no speed rounds of its own.
-- Every family rule still holds, and EDOS is told of each. The hub notifies
+- Every family rule still holds, and EDOS is told of each. The AERA Orchestrator notifies
   EDOS of each new or changed XL rule and each `xl/` fix; EDOS takes them
   (a sync of `xl/`, the rule's change), and they ride the next release,
-  which is reviewed with the owner through the hub.
+  which is reviewed with the owner through the AERA Orchestrator.
 - A fault of the kind above (data, security, a crash or breakage that stops
   users working) gets its own release at once. Its notes say why.
-- Nothing runs in the background; the session waits for the owner or the hub.
-- Only the owner's explicit word ends this mode. The hub passes it on.
+- Nothing runs in the background; the session waits for the owner or the AERA Orchestrator.
+- Only the owner's explicit word ends this mode. The AERA Orchestrator passes it on.

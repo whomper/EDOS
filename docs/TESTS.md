@@ -26,3 +26,21 @@ runs the disk in atari800 (with its own OS ROM, so no Atari ROMs are needed): `a
 boots `EDOS.ATR` and starts EDOS, and `a8check.py mac65` has the real MAC/65 1.01 assemble the disk's
 sources (the cartridge image is kept out of git) to the same bytes as `EDOS.COM`. On a real Atari,
 boot `EDOSTEST.ATR` and follow `TESTPLAN.TXT` (`TYPE TESTPLAN.TXT`).
+
+## Timings
+
+`python3 tools/timings.py OLD/build build` is the release gate's speed check: the disk jobs a user
+waits for, run as `difftest.py` runs them, on the last release's build and the candidate's. For each
+job it counts the 6502 cycles EDOS itself spends (the simulated DOS and drive take none) and its CIO
+and SIO calls (each one a DOS or drive round trip on the Atari). It fails when the candidate needs
+more of either. The baseline, 3.8:
+
+| Job | Cycles | CIO and SIO calls |
+|---|---:|---:|
+| Copy Files, 20,000 bytes, D1 to D2 | 12,957 | 43 |
+| Copy Files, all of BASE, D1 to D2 | 25,815 | 71 |
+| Duplicate Disk, single density | 976,660 | 4,341 |
+| Duplicate Disk, enhanced density | 1,415,746 | 6,261 |
+| Duplicate Disk, double density | 965,590 | 4,341 |
+| Byte Compare, 20,000 bytes, the same | 417,860 | 42 |
+| View File, two screens | 98,160 | 75 |
