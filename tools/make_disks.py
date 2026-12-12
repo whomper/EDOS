@@ -47,7 +47,7 @@ def symbols():
 
 def plan(sym, nfiles):
     size = sym['END_PROG'] - sym['START_PROG'] + 12
-    text = f"""EDOS 3.8 TEST PLAN
+    text = f"""EDOS 3.9 TEST PLAN
 ==================
 D1: this disk (boot it, then EDOS).
 D2: a blank formatted disk.
@@ -56,7 +56,7 @@ Expect: what you should see.
 
 -- MENU / DIR --
 1 Boot, run EDOS. Expect title
-  EDOS 3.8, D:12 (or your drives),
+  EDOS 3.9, D:12 (or your drives),
   XMEM size, full menu.
 2 F: inverse title FILES ON DISK.
   RETURN: D1 listing,
@@ -160,7 +160,7 @@ Expect: what you should see.
 
 -- NEW IN 3.3 AND 3.4 --
 36 HELP at the menu: the About
-  lines, EDOS 3.8 ... github.com/
+  lines, EDOS 3.9 ... github.com/
   whomper/EDOS. ? does the same.
   Title: (C) AERA 2026.
 37 F RETURN, then R: the prompt
@@ -215,7 +215,7 @@ Expect: what you should see.
   a double disk to it:
   F D2:: same as the source.
 
--- FOUND ON THE 1050S --
+-- NEW IN 3.9: FOUND ON THE 1050S --
 53 N 2, I 2, Y. F D2:: 707 FREE
   SECTORS (was 010).
 54 A double disk in D2: N 2, A 4:

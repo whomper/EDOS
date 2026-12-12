@@ -23,7 +23,7 @@ something.
 - **Tiny, and yours to change.** About 7K, with its MAC/65 sources on the disk; it assembles on the
   Atari.
 
-![The EDOS 3.8 main menu: drives 1 and 2, HIGH speed and 512K of extended memory on the status line, and the twenty commands](EDOS.png)
+![The EDOS 3.9 main menu: drives 1 and 2, HIGH speed and 512K of extended memory on the status line, and the twenty commands](EDOS.png)
 
 What each command does, and the keys: [docs/COMMANDS.md](docs/COMMANDS.md).
 

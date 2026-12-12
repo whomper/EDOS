@@ -48,15 +48,15 @@ boot `EDOSTEST.ATR` and follow `TESTPLAN.TXT` (`TYPE TESTPLAN.TXT`).
 waits for, run as `difftest.py` runs them, on the last release's build and the candidate's. For each
 job it counts the 6502 cycles EDOS itself spends (the simulated DOS and drive take none) and its CIO
 and SIO calls (each one a DOS or drive round trip on the Atari). It fails when the candidate needs
-more of either. The baseline, 3.8:
+more of either. The baseline, 3.9:
 
 | Job | Cycles | CIO and SIO calls |
 |---|---:|---:|
 | Copy Files, 20,000 bytes, D1 to D2 | 12,957 | 43 |
 | Copy Files, all of BASE, D1 to D2 | 25,815 | 71 |
-| Duplicate Disk, single density | 976,660 | 4,341 |
-| Duplicate Disk, enhanced density | 1,415,746 | 6,261 |
-| Duplicate Disk, double density | 965,590 | 4,341 |
+| Duplicate Disk, single density | 975,223 | 4,341 |
+| Duplicate Disk, enhanced density | 1,413,675 | 6,261 |
+| Duplicate Disk, double density | 964,165 | 4,341 |
 | Byte Compare, 20,000 bytes, the same | 417,860 | 42 |
 | View File, two screens | 98,160 | 75 |
 | Copy Files, a full single-density disk | 235,699 | 593 |

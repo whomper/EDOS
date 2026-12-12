@@ -87,7 +87,7 @@
     start` and `a8check.py mac65` (the MAC/65 cartridge image kept where
     the session can reach it, never in git);
   - `tools/timings.py` against the last release's build, with nothing
-    slower (the jobs and the 3.8 baseline: `docs/TESTS.md`).
+    slower (the jobs and the 3.9 baseline: `docs/TESTS.md`).
 
   Send the AERA Orchestrator the candidate and the results before releasing. Then give
   the owner the link in one line, with anything he has to do, and send the
