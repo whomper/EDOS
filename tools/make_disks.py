@@ -214,6 +214,14 @@ Expect: what you should see.
   4 without an error. D Y from
   a double disk to it:
   F D2:: same as the source.
+
+-- FOUND ON THE 1050S --
+53 N 2, I 2, Y. F D2:: 707 FREE
+  SECTORS (was 010).
+54 A double disk in D2: N 2, A 4:
+  rows 0000-0078. + : rows
+  0080-00F8, same sector. + :
+  Sector: 5. - : Sector: 4.
 """
     return text.replace('\n', '\x9b').encode('latin1')
 

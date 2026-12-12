@@ -12,6 +12,11 @@
 ; FILPOS changed; an error goes to
 ; DISKERR (in DOCIO)
 ;
+; One spare byte: it puts READLOOP's
+; @DOCIO data in one page, as in 3.8
+; (each crossing costs a cycle a byte,
+; for each entry: tools/timings.py)
+         .BYTE 0
 READIR
          LDA #0
          STA COUNT

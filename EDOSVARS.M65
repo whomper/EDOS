@@ -129,10 +129,7 @@ MEMS     .BYTE ":      :    ",EOL ; hex at +4, +$0F
 ; in the file; more in zero page
 ;
 END_PROG
-FILLEN   *= *+2             ; SAVE: the bytes to write
-DRIVES   *= *+1             ; a bit per drive, D1 bit 0
 BITWISE  *= *+1             ; CHKDRVS: the drive's bit
-DRVHS    *= *+1             ; a bit per high speed drive
 SAVLEN   *= *+2             ; SAVE: address text lengths
 NUM2CNV  *= *+1             ; COPY: source drive digit
 ; GETCOM reads STKPTR before it

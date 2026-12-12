@@ -322,8 +322,7 @@ COMINI
          BCS COMINI_1
          @RMASCII
          STA DENSITY
-         JSR PRNTNL
-         JSR PRNTNL
+         JSR PRNTNL2
 ;
          @COLRED
          LDA DSKNUM

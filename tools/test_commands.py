@@ -552,6 +552,29 @@ class TestViewers(unittest.TestCase):
         lines = [l for l in m.screen.split('\n') if 'Sector:' in l][1:]   # [0]: the prompt
         self.assertEqual(lines, ['Sector: 10  ', 'Sector: 11  ', 'Sector: 10  '])
 
+    def test_analyze_double_sector_in_halves(self):
+        # a 256-byte sector: + shows bytes $80-$FF first, then the next
+        # sector; - the previous sector. Up to 3.8 only bytes 0-$7F showed
+        # (found on the 1050)
+        m = Machine(lines=['10'], keys='++-+-N', densities=[3])
+        m.run('COMANA')
+        reads = [sec for cmd, unit, sec in m.w.sio_cmds if cmd == 0x52 and sec != 0x10]
+        self.assertEqual(reads, [10, 11, 10, 9])
+        rows = [l for l in m.screen.split('\n') if l[:4] in ('0000', '0080', '00F8', '0078')]
+        byte = lambda sec, i: f'{(sec * 7 + i * 13) & 0xFF:02X}'
+        firsts = [r for r in rows if r.startswith('0000-')]
+        seconds = [r for r in rows if r.startswith('0080-')]
+        self.assertEqual([r[5:7] for r in firsts], [byte(10, 0), byte(11, 0), byte(10, 0), byte(9, 0)])
+        self.assertEqual([r[5:7] for r in seconds], [byte(10, 0x80), byte(10, 0x80)])
+        self.assertTrue(any(r.startswith('00F8-' + byte(10, 0xF8)) for r in rows))
+
+    def test_analyze_single_sector_plus_is_next(self):
+        m = Machine(lines=['10'], keys='+N', densities=[1])
+        m.run('COMANA')
+        reads = [sec for cmd, unit, sec in m.w.sio_cmds if cmd == 0x52 and sec != 0x10]
+        self.assertEqual(reads, [10, 11])
+        self.assertNotIn('0080-', m.screen)
+
     def test_analyze_sector_1000_keeps_numbks(self):
         # BIN2DEC wrote "1000" (count, 4 digits, EOL) into SCTR's 5 bytes:
         # the EOL went into NUMBKS, the banks Copy Files and Duplicate use

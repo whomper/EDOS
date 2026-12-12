@@ -254,7 +254,7 @@ def symbolizer(sim):
     for k, v in sorted(sim.sym.items()):
         if '?' in k:
             continue
-        if lo <= v <= hi or 0xB0 <= v <= 0xCF or k in ('BUF', 'FILE', 'INP1', 'M4000', 'M5000', 'FSIOV'):
+        if lo <= v <= hi or 0xB0 <= v <= 0xD3 or k in ('BUF', 'FILE', 'INP1', 'M4000', 'M5000', 'FSIOV'):
             named.setdefault(v, k)
     keys = sorted(v for v in named if lo <= v <= hi)
 

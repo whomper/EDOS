@@ -36,7 +36,7 @@ Download from **[Releases](../../releases/latest)**:
 | `EDOS.ATR` | a bootable SpartaDOS 3.2 disk with EDOS, its font and the MAC/65 sources |
 | `EDOS.COM` | the program: a binary load file for any DOS |
 | `AERA.FNT` | the AERA family's font; keep it next to `EDOS.COM` |
-| `EDOSTEST.ATR` | a test disk with `TESTPLAN.TXT`, 52 checks for a real Atari |
+| `EDOSTEST.ATR` | a test disk with `TESTPLAN.TXT`, 54 checks for a real Atari |
 
 1. Boot `EDOS.ATR` and type `EDOS` at the SpartaDOS prompt.
 2. Or copy `EDOS.COM` and `AERA.FNT` to your own DOS disk and load `EDOS.COM`. On DOS 2.5 and MyDOS

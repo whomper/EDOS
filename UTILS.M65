@@ -692,9 +692,12 @@ PRNTLN_2
          LDY D1
          RTS
 ;
+; PRNTNL2 - print two EOLs
 ; PRNTNL - print an EOL (EOLB)
 ; Exit: as PRNTLN
 ;
+PRNTNL2
+         JSR PRNTNL
 PRNTNL
          @PRNTLN EOLB
          RTS

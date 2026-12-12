@@ -65,7 +65,9 @@ COMVIE_3
 ; COMANA - Analyze Sector: ask for a
 ; sector # (decimal) on DSKNUM, show
 ; it in hex and text, then + or - for
-; the next or the previous one
+; the next or the previous one. A 256
+; byte sector shows in two halves: +
+; shows its bytes $80-$FF first
 ; Exit: JMP GETCOM, or DISKERR on a
 ; read error; DENSITY, DAUX1/2, VALUE,
 ; SCTR, FILPOS, BYTRD, BUF changed
@@ -90,7 +92,6 @@ COMANA
          STA DAUX1
          LDA VALUE+1
          STA DAUX2
-         @FILLMEM BUF,$FF,$00 ; 255 zeros
 COMANA_0
 ; size 0: FXSCSZ sets it by DENSITY
          @DOSIO SIO.RD,SIOST.RD,BUF,$07,$00,$00
@@ -113,10 +114,13 @@ COMANA_0
          STA FILPOS
          STA FILPOS+1
          LDA #$80
+COMANA_6
          STA BYTRD
          JSR DSPBIN
          JSR PRNTNL
 ; next (+), previous (-) or the menu?
+; FILPOS: $80 after the first half,
+; $100 after a second
 COMANA_1
          @PRNTLN VINP,DEL
          JSR GETCHR
@@ -126,6 +130,21 @@ COMANA_1
          BEQ COMANA_3
          JMP GETCOM
 COMANA_2
+         LDA FILPOS+1       ; 1 after a second half
+         CMP DBYTHI         ; 1: 256 bytes
+         BCS COMANA_7       ; no second half to show
+; the second half: bytes $80-$FF down
+; to BUF; FILPOS goes on from $80
+         LDX #$7F
+COMANA_8
+         LDA BUF+$80,X
+         STA BUF,X
+         DEX
+         BPL COMANA_8
+         JSR PRNTNL
+         LDA #$80
+         BNE COMANA_6       ; always
+COMANA_7
          INC DAUX1          ; the next sector
          BNE COMANA_5
          INC DAUX2
@@ -139,8 +158,7 @@ COMANA_3
 COMANA_4
          DEC DAUX1
 COMANA_5
-         JSR PRNTNL
-         JSR PRNTNL
+         JSR PRNTNL2
          JMP COMANA_0
 ;
 ; COMCMP - Byte Compare: ask for two
@@ -273,8 +291,7 @@ COMMEM_4
 COMMEM_5
          DEC FILPOS+1
 COMMEM_6
-         JSR PRNTNL
-         JSR PRNTNL
+         JSR PRNTNL2
          JMP COMMEM_1
 ;
 ; COMNEW - New Drive: check the drives

@@ -43,6 +43,9 @@ ACVMEM   = $CA              ; the bank in use
 TXTLEN   = $CB              ; GETTEXT's most bytes
 COUNT    = $CC              ; files or banks counted
 TMPDSK   = $CD              ; a drive kept for later
+FILLEN   = $D0              ; SAVE: the bytes to write (2)
+DRIVES   = $D2              ; a bit per drive, D1 bit 0
+DRVHS    = $D3              ; a bit per high speed drive
 ;
 MAXBUF   = $80              ; longest text input (INP1)
 BREAK    = $80              ; CIO's status: BREAK key
