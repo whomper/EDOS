@@ -13,7 +13,7 @@ EDOSVARS.M65   variables, the menu and the messages
 UTILS.M65      general routines, usable in other programs (list below)
 KEYS.M65       keys and typed lines: ESC and BREAK cancel
 MACROS.M65     MAC/65 macros (list below)
-SYSTEM.M65     EDOS's constants and zero page (the OS's names are xl's AXEQU.M65)
+SYSTEM.M65     EDOS's constants and zero page, $B0-$D3 (the OS's names are xl's AXEQU.M65)
 tools/         disks, screenshot, the tests and their DOS and drive (on xl's a8sim)
 xl/            the AERA family's shared tools and includes (tools/sync-xl.sh updates it); EDOS
                includes AXEQU, AXLOAD (the load check), AXRESET (RESET back into EDOS),
@@ -32,7 +32,7 @@ read and write SpartaDOS, DOS 2 and MyDOS disk images.
 
 | Routine | What it does |
 |---|---|
-| `DSPBIN`, `DRWHDR` | show up to 128 bytes, 8 a row, with their addresses; draw the header line |
+| `DSPBIN`, `DRWHDR` | show up to 128 bytes from `BUF`, 8 a row, with their addresses; draw the header line |
 | `DRAW` | draws a horizontal line in a special character |
 | `RSTSCTCNT`, `INCSCTCNT` | reset and count up a four-digit decimal sector counter |
 | `DTXMEM`, `BNK2DEC` | count the extended memory banks; show the count as text |
@@ -46,7 +46,7 @@ read and write SpartaDOS, DOS 2 and MyDOS disk images.
 | `INLINE` | points `RETADR` at the parameters after a `JSR` and returns past them |
 | `GETCHR`, `GETKEY`, `GETTEXT`, `GETINP1`, `CHKESC` (in `KEYS.M65`) | read a key and show it, or not; read a line, key by key; a line into `INP1`; ESC or BREAK in a disk job |
 | `GETADDR`, `INP2ADDR`, `A2HEX` | read an address; one to four hex digits in `INP1` to an address; one hex digit |
-| `PRNTLN`, `PRNTDL`, `PRNTNL` | print text up to and with EOL; up to DEL; go down one line |
+| `PRNTLN`, `PRNTDL`, `PRNTNL`, `PRNTNL2` | print text up to and with EOL; up to DEL; go down one line; two lines |
 | `BIN2DEC` | `VALUE` to decimal text at A/Y: $FF → "255" |
 | `DEC2HEX` | four decimal digits to a number: "1234" → $04D2 |
 | `HEXOUT` | one byte to two hex digits at `FILE`,Y: $A0 → "A0" |

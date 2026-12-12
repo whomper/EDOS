@@ -15,8 +15,8 @@ something.
 - **At your drive's top speed.** On a drive with a high-speed mode, such as a Happy or a US Doubler,
   copies run at that speed, whatever DOS you use.
 - **Big files in one go.** Copy Files moves files of up to 256K through extended memory.
-- **Hard to make mistakes with.** The border turns red before anything is written or erased, and ESC
-  or BREAK at any question means no.
+- **Hard to make mistakes with.** The border turns red before EDOS formats, copies onto or erases a
+  disk, and ESC or BREAK at any question means no.
 - **See inside anything.** Any file, disk sector or memory address, 128 bytes at a time in hex.
 - **Load, save and jump.** Load and run a program (even one that loads over EDOS itself), save a
   memory range, compare two files, go to an address or the cartridge.
