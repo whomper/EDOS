@@ -31,7 +31,11 @@
   hub", "nothing needed from you"). Work between milestones goes to the
   AERA Orchestrator, complete. This holds for the reply at the end of each
   turn too: a turn that reached none of these ends without a message to
-  the owner.
+  the owner. When a turn is woken by a background task, a rig's end, a
+  monitor or another session's message and reaches none of them, it ends
+  with no text at all: no "still running", "waiting for X" or "nothing
+  needs your decision", never the same status line twice, and no summary
+  of what was just checked (AERA-Atari a29aa2d6).
 
   **Who decides what** (decided 31 Oct 2026; the guidelines' "Who decides
   what"). The owner's part, put to him before the work as a decision with
