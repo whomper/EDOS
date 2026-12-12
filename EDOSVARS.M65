@@ -10,7 +10,7 @@ ENHA     .BYTE $28,1,0,$1A,0,0,0,$80,$FF ; enhanced
 DBLE     .BYTE $28,1,0,$12,0,4,0,$FF,$FF ; double
 ; WRTVTOC: the enhanced VTOC's first
 ; 11 bytes; the EOL ends the copy
-VTOC     .BYTE 2,$F2,3,$F2,3,0,0,0,0,0,$0F,EOL
+VTOC     .BYTE 2,$F2,3,$C3,2,0,0,0,0,0,$0F,EOL
 ; SETDRVSTAT: each block's offset
 ; from SNGL. It sends 11 bytes, a
 ; block and the 2 after it, so DBLE

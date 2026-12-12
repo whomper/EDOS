@@ -173,7 +173,7 @@ Expect: what you should see.
   K16.DAT D2:K16.DAT: Files are
   the same (was 1 byte longer).
 41 N 2, I 2 (Enhanced), Y. F D2::
-  1010 FREE SECTORS. A 1000:
+  707 FREE SECTORS. A 1000:
   Sector: 1000. N 1, C TEXT.TXT 2:
   copies (banks were lost).
 

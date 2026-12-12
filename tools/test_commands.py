@@ -618,11 +618,14 @@ class TestDisk(unittest.TestCase):
         self.assertIn(0x22, [c for c, s in cmds])
         self.assertIn((0x57, 360), cmds)                                 # VTOC
         self.assertIn((0x57, 1024), cmds)                                # VTOC2
-        # DOS 2.5's VTOC: 1010 free; its bitmap (bytes 10-99) has sectors
-        # 0-3 and 360-368 in use, so 707 of 0-719 free. Byte 99 (712-719)
-        # used to be left as the format reply had it
+        # DOS 2.5's VTOC: 1010 sectors; bytes 3-4 count the free ones
+        # below 720 only (707, at most 707), VTOC2 bytes 122-123 the other
+        # 303. Its bitmap (bytes 10-99) has sectors 0-3 and 360-368 in
+        # use. Up to 3.8 bytes 3-4 said 1010 (SpartaDOS showed 010 FREE
+        # SECTORS). Byte 99 (712-719) used to be left as the format reply
+        # had it
         vtoc = m.w.disk[(1, 360)]
-        self.assertEqual(vtoc[:10], bytes([2, 0xF2, 3, 0xF2, 3, 0, 0, 0, 0, 0]))
+        self.assertEqual(vtoc[:10], bytes([2, 0xF2, 3, 0xC3, 2, 0, 0, 0, 0, 0]))
         free = sum(bin(b).count('1') for b in vtoc[10:100])
         self.assertEqual(free, 707)
         self.assertEqual(vtoc[99], 0xFF)

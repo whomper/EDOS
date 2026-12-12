@@ -370,8 +370,10 @@ DOINIT_1
 ;
 WRTVTOC
 ; The VTOC: VTOC gives type 2, 1010
-; sectors, 1010 free, and the bitmap
-; byte of sectors 0-7; then the map
+; sectors, 707 free below 720 (DOS
+; 2.5 keeps the other 303 in VTOC2),
+; the bitmap byte of sectors 0-7;
+; then the map
          @CPYMEM VTOC,BUF
          @FILLMEM BUF+11,$59,$FF ; bytes 11-99: 8-719 free
          LDA #$00
