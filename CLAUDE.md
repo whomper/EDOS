@@ -22,6 +22,17 @@
   short context. For analysis: the information, your assessment, and what
   he should do.
 
+  **Messages to the owner** (decided 12 Dec 2026; AERA-Atari 494325fa).
+  Write to the owner only when a milestone is reached (a release out, a
+  phase done, a body of work finished), an analysis has reached its
+  conclusion (what was found, the assessment, what he should do), or he has
+  a decision to make. No intermediate steps or progress logs ("started",
+  "running", "committed to main, waits for the release", "patch sent to the
+  hub", "nothing needed from you"). Work between milestones goes to the
+  AERA Orchestrator, complete. This holds for the reply at the end of each
+  turn too: a turn that reached none of these ends without a message to
+  the owner.
+
   **Who decides what** (decided 31 Oct 2026; the guidelines' "Who decides
   what"). The owner's part, put to him before the work as a decision with
   a short context:
