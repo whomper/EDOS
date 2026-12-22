@@ -5,7 +5,8 @@ Back to the [README](../README.md).
 EDOS is tested at three levels: on the emulated 6502 (every command, on every push), in atari800
 with the real MAC/65 before each release, and on a real Atari: a 1200XL with two 1050 drives, where
 EDOS is used every day and `TESTPLAN.TXT` is followed. Each release's notes say which real-Atari
-checks are still to be run.
+checks are still to be run. 3.9 passed `TESTPLAN.TXT` 49-52 (CAPS, HIGH, Initialize in each density, a
+double-density disk) there on 22 Dec 2026; the 1050 items listed as open after 3.8 are closed.
 
 The tests run the real `EDOS.COM` on the family's emulated Atari (`xl/tools/a8sim`, on
 [py65](https://github.com/mnaberez/py65)) with 256K of banked memory, and EDOS's own simulated DOS
