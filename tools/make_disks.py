@@ -25,7 +25,7 @@ BUILD = os.path.join(ROOT, 'build')
 SOURCE = os.path.join(ROOT, 'tools', 'disk', 'BASE.ATR')
 DOS = 'X32G.DOS'
 
-# RUNME.COM: INIT stores $5A at $5300; RUN sets the background colour
+# RUNME.COM: INIT stores $5A at $5300; RUN sets the background color
 # (COLOR4) to red and returns to DOS through DOSVEC.
 RUNME = binfile((0x5000, bytes([0xA9, 0x34, 0x8D, 0xC8, 0x02, 0x6C, 0x0A, 0x00])),
                 (0x5200, bytes([0xA9, 0x5A, 0x8D, 0x00, 0x53, 0x60])),
@@ -196,7 +196,7 @@ Expect: what you should see.
   drive: the same. The drive
   reads long runs, not a sector
   for each file in turn.
-48 The look: colours, font, title
+48 The look: colors, font, title
   and status lines as in the
   README's picture. Note any
   difference.

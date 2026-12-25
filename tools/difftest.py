@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Differential test: run EDOS commands on two builds and compare behaviour.
+"""Differential test: run EDOS commands on two builds and compare behavior.
 
     tools/difftest.py OLD_BUILD_DIR NEW_BUILD_DIR [scenario ...]
 
@@ -14,7 +14,7 @@ GETCOM. For both builds it records:
     translated to symbol+offset so that moved code still compares equal
   * the files left on the fake disks and selected memory ranges
 
-and reports any difference. Size optimisations must not change any of it.
+and reports any difference. Size optimizations must not change any of it.
 """
 import fnmatch
 import os

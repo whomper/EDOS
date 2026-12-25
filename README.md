@@ -76,7 +76,7 @@ real 1200XL with two 1050 drives: [docs/TESTS.md](docs/TESTS.md).
 
 A DUP I began in a school notebook in the 1980s, finished on a 1200XL: [docs/STORY.md](docs/STORY.md).
 
-## Licence
+## License
 
 EDOS is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free

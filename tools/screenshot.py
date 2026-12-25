@@ -8,7 +8,7 @@ with extended memory, drives D1 (fast/Speedy) and D2, and an emulation of
 the OS screen editor (E:): cursor at ROWCRS/COLCRS, margins LMARGN/RMARGN,
 clear screen, delete line, cursor moves, inverse video, and DSPFLG for
 showing control characters. It stops when EDOS waits for the first key
-and draws the 40x24 text screen in GRAPHICS 0 colours (COLOR2 background,
+and draws the 40x24 text screen in GRAPHICS 0 colors (COLOR2 background,
 COLOR1 luminance) with a COLOR4 border, in AERA.FNT, the character set
 EDOS loads at start (xl/tools/font.py).
 """
@@ -101,7 +101,7 @@ def capture(xmem=512):
             return 0x8B
         return 1
     s.cio_handler, s.sio_handler = cio, sio
-    s.poke(0x2C5, 0xCA)                                      # OS default colours
+    s.poke(0x2C5, 0xCA)                                      # OS default colors
     s.poke(0x2C6, 0x94)
     s.poke(0x9000, 0x60)                                     # DOS's DOSINI: RTS
     s.poke_word(0x0C, 0x9000)
@@ -121,10 +121,10 @@ def capture(xmem=512):
     return s, ed
 
 
-def atari_rgb(colour):
+def atari_rgb(color):
     """approximate NTSC palette entry: hue 1 gold, 4 red, 9 blue, 12 green"""
     import colorsys
-    hue, lum = colour >> 4, (colour & 0x0F) / 15
+    hue, lum = color >> 4, (color & 0x0F) / 15
     if hue == 0:
         v = int(lum * 255)
         return (v, v, v)

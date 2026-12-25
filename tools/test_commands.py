@@ -832,7 +832,7 @@ class TestEscCancels(unittest.TestCase):
                     self.assertIn(at, ('GETCOM', 'NLMENU'), f'{what}: went to {at}')
                     self.nothing_done(m, before_files, what)
 
-    def test_a_cancelled_line_is_thrown_away(self):
+    def test_a_canceled_line_is_thrown_away(self):
         # Rename: "NE" typed, then ESC: no file named NE
         m, at, before_files = self.cancel('COMREN', [('L', 'TEXT.TXT')], 'L', self.ESC, 'NE')
         self.assertEqual(at, 'GETCOM')

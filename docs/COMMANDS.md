@@ -3,7 +3,7 @@
 What each command on the menu does, and the keys. Back to the [README](../README.md).
 
 Press the key in inverse on the menu; **RETURN** shows the menu again, and **HELP** (or **?**) shows
-the About lines: the version, the copyright and licence, and where EDOS lives. The status line at
+the About lines: the version, the copyright and license, and where EDOS lives. The status line at
 the top shows the drives connected (the current one in inverse), **HIGH** when that drive runs at
 high speed (**NORM** when not), and the extended memory (**XMEM**).
 
